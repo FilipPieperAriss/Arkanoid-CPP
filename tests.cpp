@@ -39,7 +39,6 @@ static void check(bool condition, const std::string& name)
 
 int main()
 {
-    // 1. Test klasy Paddle (ruch + walidacja)
     {
         Paddle p({400.f, 550.f}, {-10.f, 20.f}, 200.f);
         check(p.getSize().x > 0.f, "Paddle: walidacja ujemnej szerokosci");
@@ -50,7 +49,6 @@ int main()
         check(!p.setPosition({-5.f, 100.f}), "Paddle: odrzucenie ujemnej pozycji");
     }
 
-    // 2. Test klasy Ball (ruch + odbicia)
     {
         Ball b({100.f, 100.f}, {100.f, -200.f}, 10.f);
         b.move(0.5f);
@@ -62,7 +60,6 @@ int main()
               "Ball: odbicie X i Y");
     }
 
-    // 3. Test klasy Stone (HP, niszczenie, usuwanie z wektora)
     {
         std::vector<Stone> stones;
         stones.emplace_back(sf::Vector2f(10.f, 10.f), sf::Vector2f(50.f, 20.f), 2);
@@ -75,7 +72,6 @@ int main()
         check(stones.size() == 1 && stones[0].getHP() == 1, "Vector<Stone>: erase-remove usuwa zniszczony blok");
     }
 
-    // 4. Test klasy CollisionManager (sciany, paletka, bloki)
     {
         CollisionManager cm(800.f, 600.f);
 
@@ -100,7 +96,6 @@ int main()
               "CollisionManager: kolizja pilki z blokiem i punkty");
     }
 
-    // 5. Test serializacji GameState (zapis i odczyt)
     {
         Paddle p({333.f, 550.f}, {120.f, 20.f}, 400.f);
         Ball b({210.f, 300.f}, {150.f, -250.f}, 10.f);
@@ -119,7 +114,6 @@ int main()
         std::remove("test_zapis.txt");
     }
 
-    // 6. Test ScoreManager (punkty, zycia, tabela wynikow)
     {
         ScoreManager sm("test_wyniki.txt", 2);
         sm.addPoints(150);
